@@ -1,0 +1,59 @@
+{
+  "name": "google-ads-edge",
+  "version": "0.1.0",
+  "description": "Zero-dependency Google Ads API client over REST and fetch. Runs on Cloudflare Workers, Vercel Edge, Deno, Bun and Node 20+.",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE",
+    "CHANGELOG.md",
+    "src"
+  ],
+  "sideEffects": false,
+  "scripts": {
+    "build": "rm -rf dist && tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "npm run build && node --test \"test/**/*.test.mjs\"",
+    "prepublishOnly": "npm test",
+    "test:workerd": "npm run build && node test/workerd-smoke.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "keywords": [
+    "google-ads",
+    "google ads api",
+    "gaql",
+    "cloudflare-workers",
+    "edge",
+    "vercel-edge",
+    "deno",
+    "bun",
+    "fetch",
+    "rest"
+  ],
+  "author": "ashray2002",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ashray2002/google-ads-edge.git"
+  },
+  "bugs": {
+    "url": "https://github.com/ashray2002/google-ads-edge/issues"
+  },
+  "homepage": "https://github.com/ashray2002/google-ads-edge#readme",
+  "devDependencies": {
+    "esbuild": "^0.28.2",
+    "miniflare": "^5.20261208.1",
+    "typescript": "^5.9.0"
+  }
+}

@@ -1,0 +1,31 @@
+name: Adoption report
+
+# Weekly snapshot of downloads and dependents, with the author's own repos
+# counted separately from independent external ones. Shows in the run summary.
+on:
+  schedule:
+    - cron: "17 3 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  report:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Measure adoption
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          node scripts/adoption.mjs --package google-ads-edge --repo ${{ github.repository }} --owned ${{ github.repository_owner }} > report.txt
+          node scripts/adoption.mjs --package google-ads-edge --repo ${{ github.repository }} --owned ${{ github.repository_owner }} --json > adoption.json
+          { echo '```'; cat report.txt; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: adoption-${{ github.run_id }}
+          path: adoption.json
