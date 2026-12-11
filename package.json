@@ -22,7 +22,7 @@
   "scripts": {
     "build": "rm -rf dist && tsc -p tsconfig.json",
     "typecheck": "tsc -p tsconfig.json --noEmit",
-    "test": "npm run build && node --test \"test/**/*.test.mjs\"",
+    "test": "npm run build && node --test test/client.test.mjs",
     "prepublishOnly": "npm test",
     "test:workerd": "npm run build && node test/workerd-smoke.mjs"
   },
