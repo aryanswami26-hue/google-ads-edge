@@ -14,6 +14,8 @@ The popular Node clients (`google-ads-api`, `google-ads-node`) load gRPC, which 
 
 ```bash
 npm install google-ads-edge
+# or straight from GitHub:
+npm install github:ashray2002/google-ads-edge
 ```
 
 ## Quick start
@@ -118,7 +120,7 @@ try {
 
 ```bash
 npm test                     # unit tests (Node test runner, mocked fetch)
-node test/workerd-smoke.mjs  # runs the built package inside workerd via Miniflare
+npm install --no-save miniflare esbuild && node test/workerd-smoke.mjs  # runs inside workerd via Miniflare
 ```
 
 ## License

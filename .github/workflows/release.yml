@@ -22,6 +22,7 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm test
+      - run: npm install --no-save miniflare esbuild
       - run: node test/workerd-smoke.mjs
       - run: npm publish --provenance --access public
         env:

@@ -7,7 +7,7 @@ Thanks for helping. Issues and pull requests are welcome.
 ```bash
 npm ci
 npm test                     # build + unit tests
-node test/workerd-smoke.mjs  # run inside the Workers runtime
+npm install --no-save miniflare esbuild && node test/workerd-smoke.mjs  # run inside the Workers runtime
 ```
 
 ## Good first contributions

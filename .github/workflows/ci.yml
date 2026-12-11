@@ -33,5 +33,6 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
+      - run: npm install --no-save miniflare esbuild
       - run: npm run build
       - run: node test/workerd-smoke.mjs

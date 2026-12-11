@@ -24,7 +24,7 @@
     "typecheck": "tsc -p tsconfig.json --noEmit",
     "test": "npm run build && node --test test/client.test.mjs",
     "prepublishOnly": "npm test",
-    "test:workerd": "npm run build && node test/workerd-smoke.mjs"
+    "prepare": "tsc -p tsconfig.json"
   },
   "engines": {
     "node": ">=20"
@@ -52,8 +52,6 @@
   },
   "homepage": "https://github.com/ashray2002/google-ads-edge#readme",
   "devDependencies": {
-    "esbuild": "^0.28.2",
-    "miniflare": "^5.20261208.1",
     "typescript": "^5.9.0"
   }
 }
