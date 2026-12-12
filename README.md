@@ -129,6 +129,10 @@ try {
 
 ## Troubleshooting
 
+### `GoogleAdsApiError` with `queryError: UNRECOGNIZED_FIELD`
+
+A `GoogleAdsApiError` with an `errors` entry whose `errorCode.queryError` is `UNRECOGNIZED_FIELD` means a field name in the GAQL query is not recognized by the Google Ads API version in use. The client defaults to `v26`, so check that the field is available in that version. Use Google's [interactive Query Builder](https://developers.google.com/google-ads/api/fields/v26/overview_query_builder) to check field names.
+
 ### `GoogleAdsAuthError` with `invalid_grant`
 
 An `invalid_grant` error during token refresh means Google no longer accepts the refresh token, commonly because it was revoked or expired. A common cause of expiration is an OAuth consent screen left in **Testing** status: refresh tokens expire after 7 days unless the app requests only basic identity scopes. See Google's [OAuth 2.0 documentation on refresh token expiration](https://developers.google.com/identity/protocols/oauth2#expiration).
