@@ -71,6 +71,14 @@ No `nodejs_compat` flag is needed. A complete example is in [`examples/cloudflar
 
 See [`examples/nextjs-edge-route`](examples/nextjs-edge-route/route.ts).
 
+## Deno
+
+See [`examples/deno/main.ts`](examples/deno/main.ts). It reads the `GOOGLE_ADS_*` credentials from `Deno.env`, runs a GAQL `search` for the last 7 days of campaign spend, and prints each row. Set the variables in your shell (`GOOGLE_ADS_CLIENT_ID`, `GOOGLE_ADS_CLIENT_SECRET`, `GOOGLE_ADS_REFRESH_TOKEN`, `GOOGLE_ADS_DEVELOPER_TOKEN`, `GOOGLE_ADS_CUSTOMER_ID`, plus optional `GOOGLE_ADS_LOGIN_CUSTOMER_ID` for a manager account), then run:
+
+```bash
+deno run --allow-net --allow-env examples/deno/main.ts
+```
+
 ## API
 
 ### `new GoogleAdsClient(options)`
