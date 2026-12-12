@@ -71,6 +71,14 @@ No `nodejs_compat` flag is needed. A complete example is in [`examples/cloudflar
 
 See [`examples/nextjs-edge-route`](examples/nextjs-edge-route/route.ts).
 
+## Bun
+
+See [`examples/bun`](examples/bun/index.ts). Run it with Bun 1.x:
+
+```bash
+bun run examples/bun/index.ts
+```
+
 ## API
 
 ### `new GoogleAdsClient(options)`
