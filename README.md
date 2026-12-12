@@ -133,6 +133,10 @@ try {
 
 When accessing a customer through a manager (MCC) account, omitting `login-customer-id` can return a `GoogleAdsApiError` with `apiStatus` `PERMISSION_DENIED` and an `errors` entry whose `errorCode.authorizationError` is `USER_PERMISSION_DENIED`. Set `loginCustomerId` to the manager account's customer ID in the `GoogleAdsClient` options or in `client.customer(customerId, { loginCustomerId })`.
 
+### `DEVELOPER_TOKEN_NOT_APPROVED`
+
+Test access works only with test accounts. Production accounts require Explorer, Basic, or Standard access. Google now manages Google Ads API access levels per Google Cloud project, and developer tokens were sunset on September 9, 2026. See [Google Ads API access levels](https://developers.google.com/google-ads/api/docs/access-levels).
+
 ## What this is not
 
 - Not a replacement for every feature of `google-ads-api`. There are no generated protobuf types, report builders or per-service helpers. If you run on Node and need those, use [`google-ads-api`](https://github.com/Opteo/google-ads-api).
