@@ -1,0 +1,54 @@
+name: Bug report
+description: Report a problem with google-ads-edge
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for taking the time to file a bug report.
+        Please do not paste OAuth tokens, developer tokens, or real customer IDs.
+  - type: input
+    id: version
+    attributes:
+      label: google-ads-edge version
+      description: Which version of google-ads-edge are you using?
+      placeholder: "0.1.0"
+    validations:
+      required: true
+  - type: dropdown
+    id: runtime
+    attributes:
+      label: Runtime
+      description: Where does your code run?
+      options:
+        - Cloudflare Workers
+        - Vercel Edge
+        - Deno
+        - Bun
+        - Node
+        - Other
+    validations:
+      required: true
+  - type: textarea
+    id: snippet
+    attributes:
+      label: Minimal code snippet
+      description: The smallest piece of code that reproduces the problem. Use placeholders instead of real credentials or customer IDs.
+      render: ts
+    validations:
+      required: true
+  - type: textarea
+    id: error
+    attributes:
+      label: Error message
+      description: Paste the full error message. If it is a GoogleAdsApiError, include its requestId.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behaviour
+      description: What did you expect to happen instead?
+    validations:
+      required: true
