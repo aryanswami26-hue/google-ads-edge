@@ -127,6 +127,12 @@ try {
 }
 ```
 
+## Troubleshooting
+
+### `USER_PERMISSION_DENIED` through a manager account
+
+When accessing a customer through a manager (MCC) account, omitting `login-customer-id` can return a `GoogleAdsApiError` with `apiStatus` `PERMISSION_DENIED` and an `errors` entry whose `errorCode.authorizationError` is `USER_PERMISSION_DENIED`. Set `loginCustomerId` to the manager account's customer ID in the `GoogleAdsClient` options or in `client.customer(customerId, { loginCustomerId })`.
+
 ## What this is not
 
 - Not a replacement for every feature of `google-ads-api`. There are no generated protobuf types, report builders or per-service helpers. If you run on Node and need those, use [`google-ads-api`](https://github.com/Opteo/google-ads-api).
