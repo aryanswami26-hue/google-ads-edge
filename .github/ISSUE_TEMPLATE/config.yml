@@ -1,0 +1,5 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Google Ads API support
+    url: https://developers.google.com/google-ads/api/support
+    about: Questions about Google Ads API access and developer tokens
