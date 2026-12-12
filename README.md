@@ -100,6 +100,14 @@ bun run examples/bun/index.ts
 | `apiVersion` | string | Defaults to `v26`. |
 | `fetch` | function | Custom fetch, for tests or proxies. |
 
+Use `accessToken` when you manage tokens yourself, such as with a service account or your own token cache:
+
+```ts
+const client = new GoogleAdsClient({
+  accessToken: async () => getTokenFromMyCache(),
+});
+```
+
 ### `client.customer(customerId, { loginCustomerId? })`
 
 - `search(query, { returnTotalResultsCount?, validateOnly? })` returns all rows, following page tokens.
