@@ -129,6 +129,10 @@ try {
 
 ## Troubleshooting
 
+### `GoogleAdsAuthError` with `invalid_grant`
+
+An `invalid_grant` error during token refresh means Google no longer accepts the refresh token, commonly because it was revoked or expired. A common cause of expiration is an OAuth consent screen left in **Testing** status: refresh tokens expire after 7 days unless the app requests only basic identity scopes. See Google's [OAuth 2.0 documentation on refresh token expiration](https://developers.google.com/identity/protocols/oauth2#expiration).
+
 ### `USER_PERMISSION_DENIED` through a manager account
 
 When accessing a customer through a manager (MCC) account, omitting `login-customer-id` can return a `GoogleAdsApiError` with `apiStatus` `PERMISSION_DENIED` and an `errors` entry whose `errorCode.authorizationError` is `USER_PERMISSION_DENIED`. Set `loginCustomerId` to the manager account's customer ID in the `GoogleAdsClient` options or in `client.customer(customerId, { loginCustomerId })`.
