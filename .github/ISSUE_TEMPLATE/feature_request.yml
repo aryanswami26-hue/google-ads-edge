@@ -1,0 +1,39 @@
+name: Feature request
+description: Suggest a new feature or improvement for google-ads-edge
+title: "[Feature]: "
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: use-case
+    attributes:
+      label: What are you trying to do?
+      description: Describe the use case and the problem you want to solve.
+      placeholder: I want to...
+    validations:
+      required: true
+  - type: input
+    id: api-service
+    attributes:
+      label: Google Ads API service or GAQL resource
+      description: Which Google Ads API service or GAQL resource does this involve?
+      placeholder: e.g. KeywordPlanIdeaService, or campaign
+    validations:
+      required: true
+  - type: input
+    id: docs-link
+    attributes:
+      label: Documentation link
+      description: If you know it, link to the relevant Google Ads API documentation.
+      placeholder: https://developers.google.com/google-ads/api/docs/...
+    validations:
+      required: false
+  - type: dropdown
+    id: send-pr
+    attributes:
+      label: Would you like to send a pull request for it?
+      options:
+        - "Yes"
+        - "No"
+        - "Maybe, with some guidance"
+    validations:
+      required: true
