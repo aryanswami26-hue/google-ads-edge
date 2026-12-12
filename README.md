@@ -18,6 +18,12 @@ npm install google-ads-edge
 npm install github:ashray2002/google-ads-edge
 ```
 
+## Requirements
+
+- Node.js `>=20` when using the Node.js runtime.
+- Edge runtimes: Cloudflare Workers, Vercel Edge, Deno, and Bun.
+- CI tests Node.js 20, 22, and 24, and runs an additional smoke test in `workerd`.
+
 ## Quick start
 
 ```ts
