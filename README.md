@@ -121,6 +121,31 @@ const client = new GoogleAdsClient({
 - `searchStream(query)` yields rows as the stream arrives. Breaking out of the loop cancels the request.
 - `mutate(mutateOperations, { partialFailure?, validateOnly?, responseContentType? })` calls `GoogleAdsService.Mutate`.
 
+For a table that displays one page at a time, keep the `searchPages` iterator and call `next()` when the user requests another page:
+
+```ts
+const pages = customer.searchPages(`
+  SELECT campaign.id, campaign.name
+  FROM campaign
+  ORDER BY campaign.id
+`);
+
+async function showNextPage() {
+  const { value: page, done } = await pages.next();
+  if (done) {
+    nextButton.disabled = true;
+    return;
+  }
+  renderTable(page.results);
+  nextButton.disabled = !page.nextPageToken;
+}
+
+nextButton.addEventListener("click", showNextPage);
+await showNextPage();
+```
+
+`searchPages` fetches a page when the iterator advances, so the button loads the next page without collecting all rows first. Use `search` to get all rows in one array, or `searchStream` to process rows one by one as they arrive.
+
 Validate a campaign budget update without applying it. Replace the resource-name placeholders with an existing campaign budget:
 
 ```ts
