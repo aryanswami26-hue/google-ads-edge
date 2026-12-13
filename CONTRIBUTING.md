@@ -16,6 +16,8 @@ Code and test tasks need the local setup below.
 
 ## Setup
 
+`nvm use` picks the right Node version (from `.nvmrc`).
+
 ```bash
 npm ci
 npm test                     # build + unit tests
