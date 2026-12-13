@@ -1,0 +1,6 @@
+{
+  "name": "google-ads-edge-hono-example",
+  "main": "src/index.ts",
+  "compatibility_date": "2025-01-01"
+  // Secrets: wrangler secret put GOOGLE_ADS_CLIENT_ID (and the others listed in src/index.ts)
+}
