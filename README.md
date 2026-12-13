@@ -86,6 +86,8 @@ See [`examples/deno/main.ts`](examples/deno/main.ts). It reads the `GOOGLE_ADS_*
 deno run --allow-net --allow-env examples/deno/main.ts
 ```
 
+For Supabase Edge Functions, see [`examples/supabase-edge-function`](examples/supabase-edge-function).
+
 ## Bun
 
 See [`examples/bun`](examples/bun/index.ts). Run it with Bun 1.x:
