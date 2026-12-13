@@ -1,0 +1,16 @@
+{
+  "name": "google-ads-edge-hono-example",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy"
+  },
+  "dependencies": {
+    "google-ads-edge": "file:../..",
+    "hono": "^4.7.11"
+  },
+  "devDependencies": {
+    "wrangler": "^4.10.0"
+  }
+}
