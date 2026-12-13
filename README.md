@@ -121,6 +121,27 @@ const client = new GoogleAdsClient({
 - `searchStream(query)` yields rows as the stream arrives. Breaking out of the loop cancels the request.
 - `mutate(mutateOperations, { partialFailure?, validateOnly?, responseContentType? })` calls `GoogleAdsService.Mutate`.
 
+Validate a campaign budget update without applying it. Replace the resource-name placeholders with an existing campaign budget:
+
+```ts
+import { toMicros } from "google-ads-edge";
+
+await customer.mutate(
+  [
+    {
+      campaignBudgetOperation: {
+        update: {
+          resourceName: "customers/CUSTOMER_ID/campaignBudgets/BUDGET_ID",
+          amountMicros: toMicros(25),
+        },
+        updateMask: "amountMicros",
+      },
+    },
+  ],
+  { validateOnly: true },
+);
+```
+
 ### `client.listAccessibleCustomers()`
 
 Returns resource names such as `customers/1234567890`.
