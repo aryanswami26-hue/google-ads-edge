@@ -16,8 +16,11 @@ export class GoogleAdsAuthError extends Error {
   override readonly name = "GoogleAdsAuthError";
   constructor(
     message: string,
+    /** HTTP status from the OAuth token response. */
     readonly status: number,
+    /** OAuth error code, for example "invalid_grant". */
     readonly error?: string,
+    /** Human-readable OAuth error description, when provided. */
     readonly errorDescription?: string,
   ) {
     super(message);
